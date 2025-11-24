@@ -7,9 +7,11 @@ import { windowStore } from "./windowStore";
 import morseCodePkg from "@fluentui-copilot/react-morse-code/package.json";
 import latencyPkg from "@fluentui-copilot/react-latency/package.json";
 import houdiniUtilsPkg from "@fluentui-contrib/houdini-utils/package.json";
+import {SandboxApp} from "./SandboxApp.tsx";
 
 function App() {
   const [count, setCount] = useState(0);
+  const isOdd = count % 2 === 1;
 
   return (
     <>
@@ -26,9 +28,9 @@ function App() {
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
         </button>
-        <button onClick={windowStore.openWindow} style={{ marginLeft: "1rem" }}>
-          Open Huge Object Window
-        </button>
+        {/*<button onClick={windowStore.openWindow} style={{ marginLeft: "1rem" }}>*/}
+        {/*  Open Huge Object Window*/}
+        {/*</button>*/}
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>
@@ -43,6 +45,8 @@ function App() {
         <li>@fluentui-copilot/react-latency: {latencyPkg.version}</li>
         <li>@fluentui-contrib/houdini-utils: {houdiniUtilsPkg.version}</li>
       </ul>
+
+        {isOdd && <SandboxApp container={document.body} />}
     </>
   );
 }

@@ -6,7 +6,7 @@ import { CopilotProvider } from "@fluentui-copilot/react-provider";
 import { CopilotTheme } from "@fluentui-copilot/react-copilot-theme";
 import {
   MorseCode,
-  MorseCodeFallback,
+  // MorseCodeFallback,
 } from "@fluentui-copilot/react-morse-code";
 import { LatencyLoader } from "@fluentui-copilot/react-latency";
 
@@ -31,11 +31,11 @@ export const SandboxApp = ({ container }: { container: HTMLElement }) => {
           <p>This window has a huge object attached to it.</p>
           <p>Sample text content rendered via ReactDOM.createRoot.</p>
 
-          {Array.from({ length: 500 }, (_, i) => (
+          {Array.from({ length: 10 }, (_, i) => (
             <div key={i}>
-              <MorseCodeFallback />
               <MorseCode />
-              <LatencyLoader />
+              {/*<MorseCode />*/}
+              {/*<LatencyLoader />*/}
             </div>
           ))}
         </CopilotProvider>
